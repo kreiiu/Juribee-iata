@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IATA Code Memorization AI</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        #videoArea {
+            margin-top: 50px;
+            font-size: 40px;
+            font-weight: bold;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); color: #ffffff; }
+            50% { transform: scale(1.1); color: #00ffcc; }
+            100% { transform: scale(1); color: #ffffff; }
+        }
+
+        button {
+            padding: 15px 30px;
+            margin: 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #00c9a7;
+            color: black;
+        }
+
+        button:hover {
+            background-color: #00ffcc;
+        }
+
+        select {
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎵 IATA Code Memorization AI 🎵</h1>
+
+<select id="mode">
+    <option value="ph_airports">Philippines Airports</option>
+    <option value="intl_airports">International Airports</option>
+    <option value="airlines">Airlines</option>
+</select>
+
+<br>
+
+<button onclick="startSong()">▶ Start Memorization Song</button>
+<button onclick="stopSong()">⏹ Stop</button>
+
+<div id="videoArea">Press Start to Begin</div>
+
+<script>
+    const phAirports = [
+        "MNL - Ninoy Aquino International Airport",
+        "CEB - Mactan-Cebu International Airport",
+        "CRK - Clark International Airport",
+        "DVO - Francisco Bangoy International Airport",
+        "ILO - Iloilo International Airport",
+        "KLO - Kalibo International Airport",
+        "PPS - Puerto Princesa International Airport",
+        "TAG - Bohol-Panglao International Airport",
+        "ZAM - Zamboanga International Airport",
+        "BCD - Bacolod-Silay International Airport"
+    ];
+
+    const intlAirports = [
+        "HND - Tokyo Haneda",
+        "NRT - Tokyo Narita",
+        "ICN - Seoul Incheon",
+        "SIN - Singapore Changi",
+        "BKK - Bangkok Suvarnabhumi",
+        "LAX - Los Angeles International",
+        "JFK - New York JFK",
+        "DXB - Dubai International",
+        "LHR - London Heathrow",
+        "CDG - Paris Charles de Gaulle"
+    ];
+
+    const airlines = [
+        "PR - Philippine Airlines",
+        "5J - Cebu Pacific",
+        "Z2 - AirAsia Philippines",
+        "SQ - Singapore Airlines",
+        "NH - All Nippon Airways",
+        "KE - Korean Air",
+        "EK - Emirates",
+        "QR - Qatar Airways",
+        "CX - Cathay Pacific",
+        "JL - Japan Airlines"
+    ];
+
+    let interval;
+    let index = 0;
+
+    function startSong() {
+        const mode = document.getElementById("mode").value;
+        let list;
+
+        if (mode === "ph_airports") list = phAirports;
+        if (mode === "intl_airports") list = intlAirports;
+        if (mode === "airlines") list = airlines;
+
+        index = 0;
+
+        interval = setInterval(() => {
+            document.getElementById("videoArea").innerText = list[index];
+
+            speak(list[index]);
+
+            index++;
+            if (index >= list.length) index = 0;
+
+        }, 2000);
+    }
+
+    function stopSong() {
+        clearInterval(interval);
+        speechSynthesis.cancel();
+        document.getElementById("videoArea").innerText = "Stopped.";
+    }
+
+    function speak(text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9;
+        utterance.pitch = 1.2;
+        speechSynthesis.speak(utterance);
+    }
+</script>
+
+</body>
+</html>
